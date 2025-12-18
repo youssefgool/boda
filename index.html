@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youssef & Bodda | Brothers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Oswald:wght@500&display=swap" rel="stylesheet">
+    <style>
+        /* --- General Reset & Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #0f0f0f; /* Ultra Dark Background */
+            color: #e0e0e0;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        /* --- Lock Screen --- */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #000000, #141414);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .login-box {
+            background: rgba(30, 30, 30, 0.6);
+            padding: 2.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 40px rgba(0, 198, 255, 0.1);
+        }
+
+        .login-box h2 {
+            margin-bottom: 1.5rem;
+            color: #00c6ff;
+            letter-spacing: 3px;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 8px;
+            background: #252525;
+            color: #fff;
+            text-align: center;
+            font-size: 1.2rem;
+            outline: none;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+        
+        input[type="password"]:focus {
+            border-color: #00c6ff;
+        }
+
+        button {
+            padding: 12px 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #000;
+            background: #00c6ff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- Main Content --- */
+        #main-content {
+            display: none;
+            padding-bottom: 80px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        header {
+            padding: 60px 20px 40px;
+            background: linear-gradient(to bottom, #141414, #0f0f0f);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #fff;
+            margin-bottom: 10px;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #00c6ff;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* --- Feed Container (Scroll Style) --- */
+        .feed-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .post {
+            background: #1a1a1a;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            border: 1px solid #333;
+        }
+
+        .image-frame {
+            width: 100%;
+            /* Fixed height constraints for consistency */
+            min-height: 350px; 
+            max-height: 500px;
+            overflow: hidden;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures image fills the frame perfectly */
+        }
+
+        /* Caption Styling (English LTR) */
+        .caption {
+            padding: 25px;
+            text-align: left; /* Left alignment for English */
+            border-top: 1px solid #2a2a2a;
+        }
+
+        .caption h3 {
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .caption p {
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* --- Final Message Section --- */
+        .text-section {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .special-text {
+            background: linear-gradient(135deg, #1a1a1a, #222);
+            padding: 40px 20px;
+            border-radius: 15px;
+            border: 1px solid #00c6ff;
+            box-shadow: 0 0 20px rgba(0, 198, 255, 0.1);
+        }
+
+        .special-text h2 {
+            color: #00c6ff;
+            margin-bottom: 20px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+        }
+        
+        .special-text p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ccc;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        footer span {
+            color: #00c6ff;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2>Security Lock</h2>
+            <p style="color:#888; margin-bottom:15px; font-size: 0.9rem;">ENTER PASSCODE</p>
+            <input type="password" id="passwordInput" placeholder="Passcode">
+            <button onclick="checkPassword()">Unlock</button>
+            <p id="error-msg" style="color: #ff4444; margin-top: 15px; display: none; font-size: 0.9rem;">INCORRECT PASSWORD</p>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <header>
+            <h1>Welcome Bodda</h1>
+            <p class="subtitle">My Brother & Partner in Crime</p>
+        </header>
+
+        <div class="feed-container">
+            
+            <div class="post">
+                <div class="image-frame">
+                    <img src="WhatsApp Image 2025-12-18 at 2.11.24 AM.jpeg" alt="My Bodda">
+                </div>
+                <div class="caption">
+                    <h3>My Bodda ❤️</h3>
+                    <p>My one and only friend. The beginning of the story and the best part of it.</p>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="image-frame">
+                    <img src="WhatsApp Image 2025-12-18 at 2.17.19 AM.jpeg" alt="Brother">
+                </div>
+                <div class="caption">
+                    <h3>My Brother & Lifetime Partner</h3>
+                    <p>Not just a friend, but a brother not born by my mother. My closest companion.</p>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="image-frame">
+                    <img src="WhatsApp Image 2025-12-18 at 2.17.30 AM.jpeg" alt="Struggle">
+                </div>
+                <div class="caption">
+                    <h3>The Struggle & The Grind</h3>
+                    <p>Hard days, but we get through them because we stand together. Brothers forever.</p>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="image-frame">
+                    <img src="WhatsApp Image 2025-12-18 at 2.11.56 AM.jpeg" alt="Faculty of Science">
+                </div>
+                <div class="caption">
+                    <h3>Suffering in Faculty of Science 🥲</h3>
+                    <p>The real struggle is here... trying to survive the labs and exams together!</p>
+                </div>
+            </div>
+
+            <div class="post">
+                <div class="image-frame">
+                    <img src="WhatsApp Image 2025-12-18 at 2.11.56AM.jpeg" alt="Family">
+                </div>
+                <div class="caption">
+                    <h3>The Kids' Uncle (Uncle Bodda)</h3>
+                    <p>The closest person to me, my dearest friend, and the coolest future uncle.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-section">
+            <div class="special-text">
+                <h2>To My Best Friend</h2>
+                <p>
+                    You are not just a friend, you are my everything. 
+                    Through the ups and downs, and the chaos of the Faculty of Science. 
+                    You are the one I can always count on.
+                </p>
+            </div>
+        </div>
+
+        <footer>
+            Made with ❤️ by <span>Youssef Joe</span>
+        </footer>
+    </div>
+
+    <audio id="bg-music" loop>
+        <source src="WhatsApp Audio 2025-12-18 at 3.01.34 AM.mpeg" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function checkPassword() {
+            var password = document.getElementById("passwordInput").value;
+            var errorMsg = document.getElementById("error-msg");
+            var loginScreen = document.getElementById("login-screen");
+            var mainContent = document.getElementById("main-content");
+            var music = document.getElementById("bg-music");
+
+            // Password check (Case Insensitive)
+            if (password.toLowerCase() === "friends") {
+                errorMsg.style.display = "none";
+                loginScreen.style.opacity = "0";
+                
+                // Play Music
+                music.volume = 0.6;
+                music.play().catch(e => console.log("Audio Error: " + e));
+
+                setTimeout(function() {
+                    loginScreen.style.display = "none";
+                    mainContent.style.display = "block";
+                }, 800);
+            } else {
+                errorMsg.style.display = "block";
+                document.getElementById("passwordInput").value = "";
+            }
+        }
+    </script>
+</body>
+</html>
